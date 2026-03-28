@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "humantype"
+version = "0.1.0"
+description = "OS-level human typing simulator — indistinguishable from real input"
+requires-python = ">=3.10"
+dependencies = [
+    "click>=8.0",
+    "pynput>=1.7",
+]
+
+[project.optional-dependencies]
+interception = ["interception-python>=0.3"]
+dev = ["pytest"]
+
+[project.scripts]
+humantype = "humantype.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
